@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakmie Enak - Nikmat, Sederhana, Dan Terjangkau</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#FF6B00',
+                        brandOrangeDark: '#E05A00',
+                        brandBg: '#FFF9F5',
+                        cardBg: '#FFF3ED'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Navbar (Kompleks & Responsif) -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 transition-all">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo & Brand Name -->
+            <div class="flex items-center space-x-3 cursor-pointer group" onclick="switchPage('home')">
+                <div class="w-12 h-12 bg-brandWhite rounded-full flex items-center justify-center text-white font-bold text-xl shadow-md border-2 border-white-400 group-hover:scale-105 transition">
+                    <img src="gambar/logo.png">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl md:text-2xl font-bold tracking-tight text-gray-900 leading-none">Bakmie Enak</span>
+                    <span class="text-[10px] text-brandOrange font-semibold tracking-wider uppercase mt-1">Autentik & Legendaris</span>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium">
+                <button onclick="switchPage('home')" id="nav-home" class="text-brandOrange font-semibold transition hover:text-brandOrange">Home</button>
+                <button onclick="switchPage('menu')" id="nav-menu" class="text-gray-600 hover:text-brandOrange transition">Menu</button>
+                <button onclick="switchPage('about')" id="nav-about" class="text-gray-600 hover:text-brandOrange transition">Tentang Kami</button>
+                <button onclick="switchPage('contact')" id="nav-contact" class="text-gray-600 hover:text-brandOrange transition">Kontak</button>
+            </nav>
+
+            <!-- Right Actions (Cart Icon Badge) -->
+            <div class="flex items-center space-x-4">
+                <button onclick="openCartDrawer()" class="relative p-2 rounded-full hover:bg-orange-50 text-gray-700 transition" title="Keranjang">
+                    🛒
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-brandOrange text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <!-- Mobile Hamburger Menu Toggle -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700 focus:outline-none p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-3 pb-5 space-y-3 shadow-lg">
+            <button onclick="switchPage('home'); toggleMobileMenu();" class="block w-full text-left py-2 text-brandOrange font-semibold">Home</button>
+            <button onclick="switchPage('menu'); toggleMobileMenu();" class="block w-full text-left py-2 text-gray-700">Menu</button>
+            <button onclick="switchPage('about'); toggleMobileMenu();" class="block w-full text-left py-2 text-gray-700">Tentang Kami</button>
+            <button onclick="switchPage('contact'); toggleMobileMenu();" class="block w-full text-left py-2 text-gray-700">Kontak</button>
+        </div>
+    </header>
+
+    <!-- Main Container Content (SPA State Based) -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-16">
+
+        <!-- ================= PAGE 1: HOME (FRAME 1 + Ekstra Kompleks) ================= -->
+        <section id="page-home" class="page-section space-y-16">
+            <!-- Hero Section (Frame 1 Layout) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white p-6 md:p-12 rounded-3xl shadow-sm border border-orange-100 relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-orange-100/50 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="space-y-6 text-center md:text-left z-10">
+                    <div class="inline-flex items-center space-x-2 bg-orange-50 px-3.5 py-1.5 rounded-full text-brandOrange text-xs font-semibold">
+                        <span>🔥 Favorit No. 1 di Kota Ini</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                        Bakmie Enak
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 font-medium">
+                        Nikmat, Sederhana, Dan terjangkau
+                    </p>
+                    <p class="text-sm text-gray-500 leading-relaxed max-w-md">
+                        Diracik dengan resep turun-temurun, mie kenyal buatan rumah dipadu topping gurih melimpah yang bikin ketagihan sejak suapan pertama.
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <button onclick="switchPage('menu')" class="w-full sm:w-auto bg-brandOrange hover:bg-brandOrangeDark text-white font-bold px-8 py-4 rounded-full shadow-lg transform transition hover:-translate-y-0.5 active:translate-y-0">
+                            Pesan Sekarang
+                        </button>
+                        <button onclick="switchPage('about')" class="w-full sm:w-auto border-2 border-orange-200 hover:bg-orange-50 text-gray-700 font-semibold px-6 py-3.5 rounded-full transition">
+                            Pelajari Cerita Kami
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-center z-10">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-brandOrange/10 rounded-full blur-2xl transform scale-90"></div>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfprAvbyTRcVUWrMxP3BB8aeu-PKaxEv8QmPiI9LIhMw&s=10"
+                             alt="Mangkuk Bakmie Besar" 
+                             onerror="this.src='https://placehold.co/400x400/FFF3ED/FF6B00?text=Bakmie+Enak';"
+                             class="w-72 h-72 md:w-78 md:h-88 object-cover rounded-full shadow-2xl border-4 border-white relative z-10 transform hover:scale-100 transition duration-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Menus (Frame 1 bottom cards) -->
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between">
+                    <div>
+                        <span class="text-brandOrange text-xs font-bold uppercase tracking-widest">Pilihan Istimewa</span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 mt-1">Menu Unggulan Kami</h3>
+                    </div>
+                    <button onclick="switchPage('menu')" class="text-brandOrange font-semibold text-sm hover:underline mt-2 md:mt-0 flex items-center space-x-1">
+                        <span>Lihat Semua Menu</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- Card 1: Bakmie Ayam -->
+                    <div onclick="openDetail('Bakmie Ayam', 12000, 'Bakmie dengan topping ayam yang gurih dan lezat.', 'https://images.unsplash.com/photo-1612927601601-6638404737fb?auto=format&fit=crop&w=300&q=80')" 
+                         class="bg-[#FFF3ED] p-6 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-center border border-orange-100 flex flex-col items-center group">
+                        <div class="overflow-hidden rounded-full mb-4 shadow-sm border-2 border-white w-36 h-36">
+                            <img src="gambar/bakmie2.jpg" 
+                                 alt="Bakmie Ayam" 
+                                 onerror="this.src='https://i.pinimg.com/736x/2c/bf/9b/2cbf9bccdbd9c21769c03392dd695852.jpg';"
+                                 class="w-full h-full object-cover group-hover:scale-90 transition duration-500">
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-900 group-hover:text-brandOrange transition">Bakmie Ayam</h4>
+                        <p class="text-xs text-gray-500 mt-1">Topping ayam kampung pilihan</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 12.000</p>
+                    </div>
+
+                    <!-- Card 2: Bakmie Pedas -->
+                    <div onclick="openDetail('Bakmie Pedas', 14000, 'Bakmie dengan chili oil yang bikin nagih.', 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=300&q=80')" 
+                         class="bg-[#FFF3ED] p-6 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-center border border-orange-100 flex flex-col items-center group">
+                        <div class="overflow-hidden rounded-full mb-4 shadow-sm border-2 border-white w-36 h-36">
+                            <img src="gambar/bakmie3..jpg" 
+                                 alt="Bakmie Pedas" 
+                                 onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Bakmie+Pedas';"
+                                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-900 group-hover:text-brandOrange transition">Bakmie pedas</h4>
+                        <p class="text-xs text-gray-500 mt-1">Spesial racikan chili oil</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 14.000</p>
+                    </div>
+
+                    <!-- Card 3: Bakmie Spesial -->
+                    <div onclick="openDetail('Bakmie Spesial', 18000, 'Perpaduan Ayam, Baso, dan sayuran komplit.', 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=300&q=80')" 
+                         class="bg-[#FFF3ED] p-6 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-center border border-orange-100 flex flex-col items-center group">
+                        <div class="overflow-hidden rounded-full mb-4 shadow-sm border-2 border-white w-36 h-36">
+                            <img src="gambar/bakmie4.jpg" 
+                                 alt="Bakmie Spesial" 
+                                 onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Bakmie+Spesial';"
+                                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-900 group-hover:text-brandOrange transition">Bakmie spesial</h4>
+                        <p class="text-xs text-gray-500 mt-1">Komplet dengan baso & sayur</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 18.000</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us / Keunggulan Section -->
+            <div class="bg-orange-50/50 border border-orange-100 rounded-3xl p-8 md:p-12 space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">Kenapa Memilih Bakmie Enak?</h3>
+                    <p class="text-sm text-gray-600">Komitmen kami untuk menyajikan kualitas terbaik di setiap mangkuk.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-orange-100 text-center space-y-3">
+                        <div class="w-12 h-12 bg-orange-100 text-brandOrange rounded-full flex items-center justify-center mx-auto text-xl font-bold">🍜</div>
+                        <h4 class="font-bold text-gray-900">Mie Buatan Rumah</h4>
+                        <p class="text-xs text-gray-500">Dibuat fresh setiap hari tanpa pengawet, kenyal alami.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-orange-100 text-center space-y-3">
+                        <div class="w-12 h-12 bg-orange-100 text-brandOrange rounded-full flex items-center justify-center mx-auto text-xl font-bold">✨</div>
+                        <h4 class="font-bold text-gray-900">Bumbu Autentik</h4>
+                        <p class="text-xs text-gray-500">Kombinasi rempah pilihan yang meresap sempurna.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-orange-100 text-center space-y-3">
+                        <div class="w-12 h-12 bg-orange-100 text-brandOrange rounded-full flex items-center justify-center mx-auto text-xl font-bold">💰</div>
+                        <h4 class="font-bold text-gray-900">Harga Terjangkau</h4>
+                        <p class="text-xs text-gray-500">Nikmat kelas restoran bintang lima dengan harga bersahabat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: MENU LIST (FRAME 2) ================= -->
+        <section id="page-menu" class="page-section hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b pb-6">
+                <div class="space-y-1">
+                    <h2 class="text-3xl font-extrabold text-gray-900">Menu Kami</h2>
+                    <p class="text-gray-600">Pilihan bakmie terbaik untuk kamu</p>
+                </div>
+                <!-- Filter Kategori Button -->
+                <div class="flex items-center space-x-2 mt-4 md:mt-0 overflow-x-auto pb-2">
+                    <button onclick="filterMenu('all')" id="filter-all" class="px-4 py-2 rounded-full text-xs font-semibold bg-brandOrange text-white shadow-sm transition">Semua</button>
+                    <button onclick="filterMenu('mie')" id="filter-mie" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border text-gray-600 hover:bg-orange-50 transition">Bakmie</button>
+                    <button onclick="filterMenu('topping')" id="filter-topping" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border text-gray-600 hover:bg-orange-50 transition">Topping & Lainnya</button>
+                </div>
+            </div>
+
+            <!-- 4 Menu Cards Grid (Sesuai Frame 2 + Ekstra Menu) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- 1. Bakmie Ayam -->
+                <div class="menu-item bg-[#FFF3ED] p-5 rounded-3xl shadow-sm hover:shadow-md transition border border-orange-100 flex flex-col justify-between" data-category="mie">
+                    <div class="text-center flex flex-col items-center">
+                        <img src="gambar/bakmie2.jpg" 
+                             alt="Bakmie Ayam" 
+                             onerror="this.src='gambar/bakmie2.jpg';"
+                             class="w-32 h-32 object-cover rounded-full mb-4 shadow-sm border-2 border-white">
+                        <h4 class="font-bold text-lg text-gray-900">Bakmie ayam</h4>
+                        <p class="text-xs text-gray-600 mt-1 min-h-[36px]">Bakmie dengan topping ayam yang gurih dan lezat.</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 12.000</p>
+                    </div>
+                    <button onclick="openDetail('Bakmie Ayam', 12000, 'Bakmie dengan topping ayam yang gurih dan lezat.', 'gambar/bakmie2.jpg')" 
+                            class="mt-5 w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold py-2.5 rounded-full shadow transition text-sm">
+                        Pesan sekarang
+                    </button>
+                </div>
+
+                <!-- 2. Bakmie Pedas -->
+                <div class="menu-item bg-[#FFF3ED] p-5 rounded-3xl shadow-sm hover:shadow-md transition border border-orange-100 flex flex-col justify-between" data-category="mie">
+                    <div class="text-center flex flex-col items-center">
+                        <img src="gambar/bakmie3..jpg" 
+                             alt="Bakmie Pedas" 
+                             onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Bakmie+Pedas';"
+                             class="w-32 h-32 object-cover rounded-full mb-4 shadow-sm border-2 border-white">
+                        <h4 class="font-bold text-lg text-gray-900">Bakmie pedas</h4>
+                        <p class="text-xs text-gray-600 mt-1 min-h-[36px]">Bakmie dengan chili oil yang bikin nagih.</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 14.000</p>
+                    </div>
+                    <button onclick="openDetail('Bakmie Pedas', 14000, 'Bakmie dengan chili oil yang bikin nagih.', 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=300&q=80')" 
+                            class="mt-5 w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold py-2.5 rounded-full shadow transition text-sm">
+                        Pesan sekarang
+                    </button>
+                </div>
+
+                <!-- 3. Bakmie Seafood -->
+                <div class="menu-item bg-[#FFF3ED] p-5 rounded-3xl shadow-sm hover:shadow-md transition border border-orange-100 flex flex-col justify-between" data-category="mie">
+                    <div class="text-center flex flex-col items-center">
+                        <img src="gambar/bakmie5.jpg" 
+                             alt="Bakmie Seafood" 
+                             onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Bakmie+Seafood';"
+                             class="w-32 h-32 object-cover rounded-full mb-4 shadow-sm border-2 border-white">
+                        <h4 class="font-bold text-lg text-gray-900">Bakmie seafood</h4>
+                        <p class="text-xs text-gray-600 mt-1 min-h-[36px]">Bakmie dengan topping udang, sayuran, dan bumbu gurih.</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 18.000</p>
+                    </div>
+                    <button onclick="openDetail('Bakmie Seafood', 18000, 'Bakmie dengan topping udang, sayuran, dan bumbu gurih.', 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=300&q=80')" 
+                            class="mt-5 w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold py-2.5 rounded-full shadow transition text-sm">
+                        Pesan sekarang
+                    </button>
+                </div>
+
+                <!-- 4. Bakmie Spesial -->
+                <div class="menu-item bg-[#FFF3ED] p-5 rounded-3xl shadow-sm hover:shadow-md transition border border-orange-100 flex flex-col justify-between" data-category="mie">
+                    <div class="text-center flex flex-col items-center">
+                        <img src="gambar/bakmie4.jpg" 
+                             alt="Bakmie Spesial" 
+                             onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Bakmie+Spesial';"
+                             class="w-32 h-32 object-cover rounded-full mb-4 shadow-sm border-2 border-white">
+                        <h4 class="font-bold text-lg text-gray-900">Bakmie Spesial</h4>
+                        <p class="text-xs text-gray-600 mt-1 min-h-[36px]">Perpaduan Ayam, Baso, dan sayuran.</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 16.000</p>
+                    </div>
+                    <button onclick="openDetail('Bakmie Spesial', 16000, 'Perpaduan Ayam, Baso, dan sayuran.', 'https://images.unsplash.com/photo-1612927601601-6638404737fb?auto=format&fit=crop&w=300&q=80')" 
+                            class="mt-5 w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold py-2.5 rounded-full shadow transition text-sm">
+                        Pesan sekarang
+                    </button>
+                </div>
+
+                <!-- Tambahan Menu Pelengkap -->
+                <div class="menu-item bg-[#FFF3ED] p-5 rounded-3xl shadow-sm hover:shadow-md transition border border-orange-100 flex flex-col justify-between" data-category="topping">
+                    <div class="text-center flex flex-col items-center">
+                        <img src="gambar/pangsit.jpg" 
+                             alt="Pangsit Goreng" 
+                             onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Pangsit';"
+                             class="w-32 h-32 object-cover rounded-full mb-4 shadow-sm border-2 border-white">
+                        <h4 class="font-bold text-lg text-gray-900">Pangsit Goreng (5 pcs)</h4>
+                        <p class="text-xs text-gray-600 mt-1 min-h-[36px]">Renyah di luar, juicy daging di dalam.</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 10.000</p>
+                    </div>
+                    <button onclick="openDetail('Pangsit Goreng (5 pcs)', 10000, 'Renyah di luar, juicy daging di dalam.', 'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=300&q=80')" 
+                            class="mt-5 w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold py-2.5 rounded-full shadow transition text-sm">
+                        Pesan sekarang
+                    </button>
+                </div>
+
+                <div class="menu-item bg-[#FFF3ED] p-5 rounded-3xl shadow-sm hover:shadow-md transition border border-orange-100 flex flex-col justify-between" data-category="topping">
+                    <div class="text-center flex flex-col items-center">
+                        <img src="gambar/es teh.jpg" 
+                             alt="Es Teh Manis" 
+                             onerror="this.src='https://placehold.co/200x200/FF6B00/ffffff?text=Es+Teh';"
+                             class="w-32 h-32 object-cover rounded-full mb-4 shadow-sm border-2 border-white">
+                        <h4 class="font-bold text-lg text-gray-900">Es Teh Manis</h4>
+                        <p class="text-xs text-gray-600 mt-1 min-h-[36px]">Teh melati segar pelepas dahaga.</p>
+                        <p class="text-brandOrange font-bold text-lg mt-3">Rp 4.000</p>
+                    </div>
+                    <button onclick="openDetail('Es Teh Manis', 4000, 'Teh melati segar pelepas dahaga.', 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=300&q=80')" 
+                            class="mt-5 w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-semibold py-2.5 rounded-full shadow transition text-sm">
+                        Pesan sekarang
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: ORDER DETAIL / CHECKOUT (FRAME 3) ================= -->
+        <section id="page-detail" class="page-section hidden space-y-6">
+            <!-- Back Button Bar -->
+            <div class="flex items-center space-x-3 bg-white p-4 rounded-2xl shadow-sm border">
+                <button onclick="goBackFromDetail()" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold transition text-lg">
+                    &lt;
+                </button>
+                <span class="font-semibold text-gray-800">Kembali ke Menu</span>
+            </div>
+
+            <!-- Detail Card Box (Frame 3) -->
+            <div class="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-orange-100 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Left: Image & Info -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6 text-center sm:text-left">
+                    <img id="detail-img" src="" alt="Menu Image" class="w-40 h-40 object-cover rounded-2xl shadow-md border-2 border-orange-100 flex-shrink-0">
+                    <div class="space-y-2">
+                        <h2 id="detail-title" class="text-2xl font-bold text-gray-900">Nama Menu</h2>
+                        <p id="detail-desc" class="text-sm text-gray-600 leading-relaxed">Deskripsi menu akan muncul disini.</p>
+                        <p class="text-brandOrange font-bold text-xl" id="detail-unit-price">Rp 0</p>
+                    </div>
+                </div>
+
+                <!-- Right: Quantity, Notes & Total -->
+                <div class="space-y-6 bg-gray-50 p-6 md:p-8 rounded-2xl border">
+                    <!-- Jumlah Counter -->
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-700">Jumlah</span>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="adjustQuantity(-1)" class="w-10 h-10 bg-white border hover:bg-gray-100 text-gray-800 rounded-full font-bold flex items-center justify-center transition shadow-sm">-</button>
+                            <span id="qty-val" class="text-lg font-bold w-6 text-center">1</span>
+                            <button onclick="adjustQuantity(1)" class="w-10 h-10 bg-white border hover:bg-gray-100 text-gray-800 rounded-full font-bold flex items-center justify-center transition shadow-sm">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Pesanan -->
+                    <div class="space-y-1">
+                        <label class="block text-xs font-semibold text-gray-600 uppercase tracking-wider">Catatan Pesanan (opsional)</label>
+                        <input type="text" id="order-notes" placeholder="Contoh: Tidak pakai pedas, mie setengah matang" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange">
+                    </div>
+
+                    <!-- Total Price -->
+                    <div class="flex items-center justify-between pt-2 border-t border-gray-200">
+                        <span class="font-bold text-gray-800">Total</span>
+                        <span id="detail-total-price" class="text-2xl font-extrabold text-brandOrange">Rp 0</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-3">
+                        <button onclick="addToCartFromDetail()" class="w-full bg-orange-100 hover:bg-orange-200 text-brandOrange font-bold py-3 rounded-xl transition shadow-sm text-sm">
+                            + Tambah ke Keranjang
+                        </button>
+                        <button onclick="submitOrderDirect()" class="w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-bold py-3.5 rounded-xl shadow-md transition transform active:scale-98">
+                            Pesan sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: TENTANG KAMI ================= -->
+        <section id="page-about" class="page-section hidden space-y-12">
+            <div class="bg-white p-8 md:p-14 rounded-3xl shadow-sm border border-orange-100 max-w-4xl mx-auto space-y-8">
+                <div class="w-20 h-20 bg-brandOrange rounded-full mx-auto flex items-center justify-center text-white text-3xl shadow-md">
+                    🍜
+                </div>
+                <div class="text-center space-y-3">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Tentang Bakmie Enak</h2>
+                    <p class="text-brandOrange font-semibold">Nikmat, Sederhana, Dan terjangkau</p>
+                </div>
+                <p class="text-gray-600 leading-relaxed text-base md:text-lg text-center max-w-2xl mx-auto">
+                    <strong>Bakmie Enak</strong> berawal dari sebuah gerobak sederhana di sudut kota pada tahun 2015. Berkat komitmen kami menjaga kualitas rasa mie kenyal buatan rumah, racikan kaldu ayam gurih pilihan, serta harga yang ramah di kantong, kini kami telah melayani ribuan mangkuk bahagia setiap harinya.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t">
+                    <div class="p-6 bg-orange-50/50 rounded-2xl text-center space-y-2">
+                        <h4 class="font-bold text-brandOrange text-2xl">100%</h4>
+                        <p class="text-xs text-gray-600 font-medium">Bahan Segar Pilihan Tanpa Pengawet</p>
+                    </div>
+                    <div class="p-6 bg-orange-50/50 rounded-2xl text-center space-y-2">
+                        <h4 class="font-bold text-brandOrange text-2xl">50rb+</h4>
+                        <p class="text-xs text-gray-600 font-medium">Mangkuk Disajikan Setiap Bulan</p>
+                    </div>
+                    <div class="p-6 bg-orange-50/50 rounded-2xl text-center space-y-2">
+                        <h4 class="font-bold text-brandOrange text-2xl">4.9</h4>
+                        <p class="text-xs text-gray-600 font-medium">Rating Kepuasan Pelanggan Setia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: KONTAK & LOKASI ================= -->
+        <section id="page-contact" class="page-section hidden space-y-8">
+            <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-orange-100 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-extrabold text-gray-900">Hubungi & Kunjungi Kami</h2>
+                    <p class="text-sm text-gray-600">Punya pertanyaan atau ingin reservasi meja? Kirim pesan kepada kami.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-sm text-gray-600 bg-orange-50/40 p-6 rounded-2xl">
+                        <h4 class="font-bold text-gray-900 text-base">Outlet Utama</h4>
+                        <p>📍 Jl. Merdeka No. 45, Kota Garut</p>
+                        <p>🕒 Buka Setiap Hari: 10.00 - 21.00 WIB</p>
+                        <p>📞 WhatsApp: 08123-456-7890</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap</label>
+                            <input type="text" placeholder="Masukkan nama kamu" class="w-full px-4 py-3 border rounded-xl text-sm focus:ring-2 focus:ring-brandOrange focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Pesan / Ulasan</label>
+                            <textarea rows="3" placeholder="Tulis pesan atau kritik dan saran..." class="w-full px-4 py-3 border rounded-xl text-sm focus:ring-2 focus:ring-brandOrange focus:outline-none"></textarea>
+                        </div>
+                        <button onclick="submitContact()" class="w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-bold py-3 rounded-xl transition shadow">
+                            Kirim Pesan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= CART DRAWER SIDEBAR ================= -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl animate-slideLeft">
+            <div class="space-y-6">
+                <div class="flex items-center justify-between border-b pb-4">
+                    <h3 class="text-xl font-bold text-gray-900">Keranjang Pesanan</h3>
+                    <button onclick="closeCartDrawer()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+                </div>
+
+                <!-- Cart Items List Container -->
+                <div id="cart-items-container" class="space-y-4 overflow-y-auto max-h-[60vh] pr-2">
+                    <!-- Dinamis terisi dari JS -->
+                    <p class="text-gray-500 text-center py-8 text-sm">Keranjang kamu masih kosong.</p>
+                </div>
+            </div>
+
+            <!-- Cart Footer Total & Checkout -->
+            <div class="border-t pt-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-gray-700">Total Keseluruhan</span>
+                    <span id="cart-total-price" class="text-xl font-extrabold text-brandOrange">Rp 0</span>
+                </div>
+                <button onclick="checkoutCart()" class="w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-bold py-3.5 rounded-xl shadow-md transition">
+                    Checkout Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal Pop-up -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center space-y-4">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">
+                ✓
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900">Pesanan Berhasil!</h3>
+            <p id="modal-msg" class="text-sm text-gray-600">Pesanan bakmie lezatmu sedang disiapkan oleh chef kami.</p>
+            <button onclick="closeModal()" class="w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-bold py-3 rounded-xl transition shadow">
+                Kembali ke Beranda
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-20 py-8 text-center text-xs text-gray-500 space-y-2">
+        <div class="flex justify-center space-x-6 font-medium text-gray-600 mb-2">
+            <a href="#" onclick="switchPage('home')">Home</a>
+            <a href="#" onclick="switchPage('menu')">Menu</a>
+            <a href="#" onclick="switchPage('about')">Tentang Kami</a>
+            <a href="#" onclick="switchPage('contact')">Kontak</a>
+        </div>
+        <p>&copy; 2026 Bakmie Enak. Nikmat, Sederhana, Dan terjangkau. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        // State Management
+        let currentMenu = {
+            name: '',
+            price: 0,
+            desc: '',
+            image: '',
+            qty: 1
+        };
+        let lastActivePage = 'home';
+        let cart = [];
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+
+            ['home', 'menu', 'about', 'contact'].forEach(p => {
+                const btn = document.getElementById('nav-' + p);
+                if(btn) {
+                    if(p === pageId) {
+                        btn.className = "text-brandOrange font-semibold transition hover:text-brandOrange";
+                    } else {
+                        btn.className = "text-gray-600 hover:text-brandOrange transition";
+                    }
+                }
+            });
+
+            if(pageId !== 'detail') {
+                lastActivePage = pageId;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function filterMenu(category) {
+            // Update filter buttons style
+            ['all', 'mie', 'topping'].forEach(cat => {
+                const btn = document.getElementById('filter-' + cat);
+                if(cat === category) {
+                    btn.className = "px-4 py-2 rounded-full text-xs font-semibold bg-brandOrange text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-4 py-2 rounded-full text-xs font-semibold bg-white border text-gray-600 hover:bg-orange-50 transition";
+                }
+            });
+
+            // Filter cards
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if(category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openDetail(name, price, desc, image) {
+            currentMenu.name = name;
+            currentMenu.price = price;
+            currentMenu.desc = desc;
+            currentMenu.image = image;
+            currentMenu.qty = 1;
+
+            document.getElementById('detail-title').innerText = name;
+            document.getElementById('detail-desc').innerText = desc;
+            document.getElementById('detail-unit-price').innerText = formatRupiah(price);
+            document.getElementById('detail-img').src = image;
+            document.getElementById('qty-val').innerText = '1';
+            document.getElementById('order-notes').value = '';
+            
+            updateTotalPrice();
+            switchPage('detail');
+        }
+
+        function adjustQuantity(amount) {
+            currentMenu.qty += amount;
+            if (currentMenu.qty < 1) {
+                currentMenu.qty = 1;
+            }
+            document.getElementById('qty-val').innerText = currentMenu.qty;
+            updateTotalPrice();
+        }
+
+        function updateTotalPrice() {
+            const total = currentMenu.price * currentMenu.qty;
+            document.getElementById('detail-total-price').innerText = formatRupiah(total);
+        }
+
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        function goBackFromDetail() {
+            switchPage(lastActivePage);
+        }
+
+        function addToCartFromDetail() {
+            const notes = document.getElementById('order-notes').value;
+            cart.push({
+                name: currentMenu.name,
+                price: currentMenu.price,
+                qty: currentMenu.qty,
+                notes: notes,
+                image: currentMenu.image
+            });
+            updateCartBadge();
+            openCartDrawer();
+        }
+
+        function submitOrderDirect() {
+            const notes = document.getElementById('order-notes').value;
+            const totalStr = formatRupiah(currentMenu.price * currentMenu.qty);
+            
+            document.getElementById('modal-msg').innerHTML = `Pesanan <b>${currentMenu.qty}x ${currentMenu.name}</b> (${totalStr}) berhasil dibuat!<br><span class="text-xs text-gray-500 mt-1 block">Catatan: ${notes ? notes : 'Tidak ada catatan'}</span>`;
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            if(cart.length > 0) {
+                badge.innerText = cart.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            let html = '';
+            let totalSum = 0;
+
+            if(cart.length === 0) {
+                html = '<p class="text-gray-500 text-center py-8 text-sm">Keranjang kamu masih kosong.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    const subtotal = item.price * item.qty;
+                    totalSum += subtotal;
+                    html += `
+                        <div class="flex items-center space-x-4 bg-orange-50/50 p-3 rounded-2xl border border-orange-100">
+                            <img src="${item.image}" class="w-16 h-16 object-cover rounded-xl border">
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm text-gray-900">${item.name}</h4>
+                                <p class="text-xs text-gray-500">${item.qty}x @ ${formatRupiah(item.price)}</p>
+                                ${item.notes ? `<p class="text-[10px] text-brandOrange italic">Catatan: ${item.notes}</p>` : ''}
+                                <p class="font-bold text-sm text-brandOrange mt-1">${formatRupiah(subtotal)}</p>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 font-bold px-2">&times;</button>
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+            document.getElementById('cart-total-price').innerText = formatRupiah(totalSum);
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartBadge();
+            openCartDrawer();
+        }
+
+        function checkoutCart() {
+            if(cart.length === 0) return;
+            closeCartDrawer();
+            document.getElementById('modal-msg').innerHTML = `Semua pesanan keranjangmu berhasil diproses dan sedang disiapkan oleh dapur! Terima kasih sudah memesan di Bakmie Enak.`;
+            document.getElementById('success-modal').classList.remove('hidden');
+            cart = [];
+            updateCartBadge();
+        }
+
+        function submitContact() {
+            document.getElementById('modal-msg').innerHTML = `Pesan atau ulasan kamu berhasil terkirim! Terima kasih telah menghubungi Bakmie Enak.`;
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            switchPage('home');
+        }
+    </script>
+</body>
+</html>
